@@ -85,7 +85,7 @@ required bool allowcache = 4; // Whether caching of this service is allowed
 repeated Service services = 8;
 </code></pre>
 
-<pre><code> } </code></pre>
+<pre><code>}</code></pre>
 
 # Events
 The UDP Broadcast must be done by the backend in the following events:
