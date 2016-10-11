@@ -34,7 +34,7 @@ SputkikMessage is a data packet delivered via UDP broadcast to all the servers (
 
 The message processing is implemented via <a href="https://developers.google.com/protocol-buffers/">Google Protocol Buffers</a>. The current schema for UDP Messages is:
 
-<pre><code>package BrainStorm; </code></pre>
+<pre><code>package Smartmetserver; </code></pre>
 
 <pre><code>
 message SputnikMessage
@@ -100,7 +100,6 @@ The UDP Broadcast must be done by the frontend in the following events:
 
 1. Frontend server start
 2. Periodically to refresh Service and routing information
-3. Data update?? (which, what and where? needs concrete specifications...)
 
 These UDP broadcasts are mostly done  automatically  by Sputnik using the related Services-information.
 
