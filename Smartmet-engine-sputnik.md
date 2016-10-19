@@ -18,7 +18,7 @@ configured as frontend and some are configured as backend
 servers. These servers have many engines and plugins based on the
 service they provide. The Sputnik engine is loaded in every frontend
 and backend servers and it facilitates the communication in the
-Brainstorm framework. 
+Samrtmet framework. 
 
 The Sputnik engine provides support for self-organizing client/server
 network using  UDP (User Datgram Protocol, RFC 768) broadcasting.  The
@@ -175,7 +175,7 @@ httpAddress = "192.168.122.135";
 httpPort = 8090;
 udpListenerAddress = "192.168.122.255";
 udpListenerPort = 31337;
-comment = "Brainstorm server in myhost";
+comment = "Smartmet server in myhost";
 </code></pre>
 
 
