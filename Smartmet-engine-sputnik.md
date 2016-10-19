@@ -17,33 +17,38 @@ regardless of their individual server type. Some servers are
 configured as frontend and some are configured as backend
 servers. These servers have many engines and plugins based on the
 service they provide. The Sputnik engine is loaded in every frontend
-and backend servers and it fascilitates the communication in the
+and backend servers and it facilitates the communication in the
 Brainstorm framework. 
 
 The Sputnik engine provides support for self-organizing client/server
 network using  UDP (User Datgram Protocol, RFC 768) broadcasting.  The
-Frontend server should configure the IP addresses and ports for the
+frontend server should configure the IP addresses and ports for the
 UDP broadcast for the Service Discovery and Request (SDR) and the
 backend servers should listen to these IP addresses and ports. In the
 configuration file of the Sputnik engine we have to specify these IP
 addresses and ports for the frontend and for the backend servers.
 
 
+#API 
+
 The Sputnik-module is initialized by calling the constructor.
 
 Calling the constructor will not, however, start sending or listening
 anything. Call to appropriate API method is required for that.
 
-#API
-
 <pre><code>Sputnik(const std::string & theConfig); </code></pre>
-theConfig must specify the config++ configuration file name
+The frontend and backend configuration parameters are taken from the sputnik.conf file.
 
-<pre><code>void Launch(bool backend_mode); </code></pre>
-If backend_mode is true, start actively listen to broadcasts.
-Otherwise if backend_mode is false, initialize communication and send/receive SDR (Service Discovery Request) messages.
+The launch method is invoked with different modes such as "Backend" and "Frontend". 
 
-Will start a separate boost::thread for this functionality, so call the Launch() method returns almost immediately.
+<pre><code>void Launch(bool Backend); </code></pre>
+If Backend mode is true, start actively listen to the UDP broadcasts in the network.
+
+
+<pre><code>void Launch(bool Frontend); </code></pre>
+If the mode is "Frontend", the Sputnik engine sets up the backend
+forwarding mode thereby initializing the communication and starts the
+SDR (Service Discovery Request) messages.
 
 <pre><code> int Broadcast(const std::string & theMessageBuffer); </code></pre>
 
