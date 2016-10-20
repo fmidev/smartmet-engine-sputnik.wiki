@@ -34,25 +34,33 @@ addresses and ports for the frontend and for the backend servers.
 The Sputnik-module is initialized by calling the constructor.
 
 Calling the constructor will not, however, start sending or listening
-anything. Call to appropriate API method is required for that.
+anything. Call to appropriate API method is required for that. theConfig must specify the libconfig++ library.
 
 <pre><code>Sputnik(const std::string & theConfig); </code></pre>
+
 The frontend and backend configuration parameters are taken from the sputnik.conf file.
 
 The launch method is invoked with different modes such as "Backend" and "Frontend". 
 
-<pre><code>void Launch(bool Backend); </code></pre>
 If Backend mode is true, start actively listen to the UDP broadcasts in the network.
+<pre><code>void launch(bool Backend); </code></pre>
 
-
-<pre><code>void Launch(bool Frontend); </code></pre>
 If the mode is "Frontend", the Sputnik engine sets up the backend
 forwarding mode thereby initializing the communication and starts the
 SDR (Service Discovery Request) messages.
 
+<pre><code>void launch(bool Frontend); </code></pre>
+
+The launch method will start an
+asynchrous handler, background task detached from the main
+functionality, to  monitor the communication between the
+frontend and the backend. The asynchronous handler is invoked by a
+separate boost::thread for this functionality, and the  launch()
+method returns almost immediately.
+
+Using the broadcast method  a pre-formatted broadcast packet can be send  to all the  servers in the network.
 <pre><code> int Broadcast(const std::string & theMessageBuffer); </code></pre>
 
-Send a pre-formatted broadcast packet to all the  servers in the network.
 
 #SputnikMessage
 
