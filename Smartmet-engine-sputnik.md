@@ -51,12 +51,13 @@ SDR (Service Discovery Request) messages.
 
 <pre><code>void launch(bool Frontend); </code></pre>
 
-The launch method will start an
-asynchrous handler, background task detached from the main
-functionality, to  monitor the communication between the
-frontend and the backend. The asynchronous handler is invoked by a
-separate boost::thread for this functionality, and the  launch()
-method returns almost immediately.
+If the backend and/or frontend is false the launch method will start
+the asynchrous handlers, background tasks detached from the main
+functionality, to process the communication between the frontend and
+the backend. The asynchronous handler is invoked by a separate
+boost::thread for this functionality, and the launch() method returns
+almost immediately.
+
 
 Using the broadcast method  a pre-formatted broadcast packet can be send  to all the  servers in the network.
 <pre><code> int Broadcast(const std::string & theMessageBuffer); </code></pre>
