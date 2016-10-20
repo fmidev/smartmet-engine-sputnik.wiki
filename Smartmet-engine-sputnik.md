@@ -51,7 +51,7 @@ SDR (Service Discovery Request) messages.
 
 <pre><code>void launch(bool Frontend); </code></pre>
 
-If the backend and/or frontend is false, the launch method will start
+If the Backend or Frontend mode is false, the launch method will start
 the asynchrous handlers, background tasks detached from the main
 functionality, to process the communication between the frontend and
 the backend. The asynchronous handler is invoked by a separate
