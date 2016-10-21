@@ -34,15 +34,20 @@ addresses and ports for the frontend and for the backend servers.
 The Sputnik-module is initialized by calling the constructor.
 
 Calling the constructor will not, however, start sending or listening
-anything. Call to appropriate API method is required for that. theConfig must specify the libconfig++ library.
+anything. Call to appropriate API method is required for
+that. theConfig must specify the libconfig++ library.
 
 <pre><code>Sputnik(const std::string & theConfig); </code></pre>
 
-The frontend and backend configuration parameters are taken from the sputnik.conf file.
+The frontend and backend configuration parameters are taken from the
+sputnik.conf file.
 
-The launch method is invoked with different modes such as "Backend" and "Frontend". 
+The launch method is invoked with different modes such as "Backend"
+and "Frontend".
 
-If Backend mode is true, start actively listen to the UDP broadcasts in the network.
+If Backend mode is true, start actively listen to the UDP broadcasts
+in the network.
+
 <pre><code>void launch(bool Backend); </code></pre>
 
 If the mode is "Frontend", the Sputnik engine sets up the backend
@@ -135,40 +140,48 @@ The UDP Broadcast must be done by the Frontend in the following events:
 1. Frontend server start
 2. Periodically to refresh Service and routing information
 
-These UDP broadcasts are mostly done  automatically  by Sputnik using the related Services-information.
+These UDP broadcasts are mostly done automatically by Sputnik using
+the related Services-information.
 
-Some broadcasts must specifically initiated by an engine/plugin in  situations where data refresh is needed are not known to  Sputnik.
+Some broadcasts must specifically initiated by an engine/plugin in
+situations where data refresh is needed are not known to Sputnik.
 
 #Configuration
 
 As mentioned earlier we should have to specify the configuration for
-both frontend and backend servers in the Sputnik engine and sample
-configurations for frontend and backend are given below. The parameters for the frontend and the backend are to be 
+both the  frontend and the backend servers in the Sputnik engine. Sample
+configurations for frontend and backend are discussed in the following
+sections.
 
 
 ## Frontend Sputink configuration 
 
-List of the IP addresses and the UDP ports that the backend servers are listening to. The
-frontend sends its "ServiceDiscovery" requests to these UDP addresses. Notice
-that this list can contain direct IP addresses and broadcast addresses.
+The frontend parameters are the list of the IP addresses and the UDP
+ports that the backend servers are listening to. The frontend sends
+its "ServiceDiscovery" requests to these UDP addresses. Notice that
+this list can contain direct IP addresses and broadcast addresses.
 
 <pre><code>
 backendUdpListeners = ["192.168.122.255:31337","192.168.122.135:31338","192.168.122.135:31339"];
 </code></pre>
 
-The backend servers should be configured so that they are listening one of these
-addresses, i.e.,  when the frontend sends a service request to a brodcast address
-then the same broadcast address should be configured in the backend as "udpListenerAddress"
-and "udpListenerPort". The same is true when the frontend is using direct IP addresses.
-In this case the backend should listen exactly the same addresses that the frontend is using.
+The backend servers should be configured so that they are listening
+one of these addresses, i.e., when the frontend sends a service
+request to a brodcast address then the same broadcast address should
+be configured in the backend as "udpListenerAddress" and
+"udpListenerPort". The same is true when the frontend is using direct
+IP addresses.  In this case the backend should listen exactly the same
+addresses that the frontend is using.
 
-A sample  frontend Sputnik configuration is given below.
+An Example showing the IP addresses and port addresses the frontend
+and the backend can use is given below.
 
 <pre><code>
 
-  TYPE           FRONTEND                BACKEND (udpListenerAddress+udpListenPort
-  Broadcast      192.168.100.255:31337   192.168.100.255:31337
-  Direct IP      192.168.122.135:31000   192.168.122.135:31000
+  TYPE           FRONTEND                BACKEND 
+  		 			 (udpListenerAddress+udpListenPort
+  Broadcast      192.168.100.255:31337	 192.168.100.255:31337
+  Direct IP      192.168.122.135:31000	 192.168.122.135:31000
   Direct IP      192.168.122.135:32000   192.168.122.135:32000
   Direct IP      192.168.122.138:31000   192.168.122.138:31000
 
@@ -176,7 +189,20 @@ A sample  frontend Sputnik configuration is given below.
 
 ## Backend Sputnik configuration
 
+The backend parameters with some example values are given below.
+
+<pre><code>
+hostname = "junuu";  // Name of the host
+httpAddress = "192.168.13.12"; // IP of this server
+httpPort = 80;
+udpListenerAddress = "192.168.222.255"; // broadcast 
+udpListenerPort = 31337;
+comment = "Smartmet server in junnu";
+forwarding = "inverseload" #For frontend behaviour
+</code></pre>
+
 A sample  backend Sputnik configuration is given below.
+
 <pre><code>
 hostname = "localhost";
 httpAddress = "192.168.122.135";
