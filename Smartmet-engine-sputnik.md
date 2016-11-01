@@ -1,7 +1,5 @@
 Table of Contents
 =================
-
-  * [Table of Contents](#table-of-contents)
   * [Introduction](#introduction)
   * [API](#api)
   * [SputnikMessage](#sputnikmessage)
@@ -18,15 +16,19 @@ configured as frontend and some are configured as backend
 servers. These servers have many engines and plugins based on the
 service they provide. The Sputnik engine is loaded in every frontend
 and backend servers and it facilitates the communication in the
+<<<<<<< HEAD
 Smarrtmet framework. The Smartmet server framework is shown below.
 
 <br>
 
 ![](images/smartmet_server_schematic_dia.png)
 
+=======
+Smartmet framework. 
+>>>>>>> eb1fa14b4576c3c54cbc191f09cad8125c9d78fe
 
 The Sputnik engine provides support for self-organizing client/server
-network using  UDP (User Datgram Protocol, RFC 768) broadcasting.  The
+network using  UDP (User Datagram Protocol, RFC 768) broadcasting.  The
 frontend server should configure the IP addresses and ports for the
 UDP broadcast for the Service Discovery and Request (SDR) and the
 backend servers should listen to these IP addresses and ports. In the
@@ -62,7 +64,7 @@ SDR (Service Discovery Request) messages.
 <pre><code>void launch(bool Frontend); </code></pre>
 
 If the Backend or Frontend mode is false, the launch method will start
-the asynchrous handlers, background tasks detached from the main
+the asynchronous handlers, background tasks detached from the main
 functionality, to process the communication between the frontend and
 the backend. The asynchronous handler is invoked by a separate
 boost::thread  and the launch() method returns almost immediately.
@@ -172,7 +174,7 @@ backendUdpListeners = ["192.168.122.255:31337","192.168.122.135:31338","192.168.
 
 The backend servers should be configured so that they are listening
 one of these addresses, i.e., when the frontend sends a service
-request to a brodcast address then the same broadcast address should
+request to a broadcast address then the same broadcast address should
 be configured in the backend as "udpListenerAddress" and
 "udpListenerPort". The same is true when the frontend is using direct
 IP addresses.  In this case the backend should listen exactly the same
