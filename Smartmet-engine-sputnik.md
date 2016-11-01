@@ -18,7 +18,12 @@ configured as frontend and some are configured as backend
 servers. These servers have many engines and plugins based on the
 service they provide. The Sputnik engine is loaded in every frontend
 and backend servers and it facilitates the communication in the
-Samrtmet framework. 
+Smarrtmet framework. The Smartmet server framework is shown below.
+
+<br>
+
+![](images/smartmet_server_schematic_dia.png)
+
 
 The Sputnik engine provides support for self-organizing client/server
 network using  UDP (User Datgram Protocol, RFC 768) broadcasting.  The
