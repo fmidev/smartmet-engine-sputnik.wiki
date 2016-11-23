@@ -10,13 +10,13 @@ Table of Contents
 
 # Introduction
 
-The Smartmet server framework is a common base for all the servers
+The SmartMet server framework is a common base for all the servers
 regardless of their individual server type. Some servers are
 configured as frontend and some are configured as backend
 servers. These servers have many engines and plugins based on the
 service they provide. The Sputnik engine is loaded in every frontend
 and backend servers and it facilitates the communication in the
-Smartmet framework. The Smartmet server framework is shown below.
+SmartMet framework. The SmartMet server framework is shown below.
 
 <br>
 
@@ -72,11 +72,11 @@ Using the broadcast method  a pre-formatted broadcast packet can be send  to all
 
 #SputnikMessage
 
-SputkikMessage is a data packet delivered via UDP broadcast to all the servers (both frontend and backend) in the Smartmet server message.
+SputkikMessage is a data packet delivered via UDP broadcast to all the servers (both frontend and backend) in the SmartMet server message.
 
 The message processing is implemented via <a href="https://developers.google.com/protocol-buffers/">Google Protocol Buffers</a>. The current schema for UDP Messages is:
 
-<pre><code>package Smartmetserver; </code></pre>
+<pre><code>package SmartMetserver; </code></pre>
 
 <pre><code>
 message SputnikMessage
@@ -200,7 +200,7 @@ httpAddress = "192.168.13.12"; // IP of this server
 httpPort = 80;
 udpListenerAddress = "192.168.222.255"; // broadcast 
 udpListenerPort = 31337;
-comment = "Smartmet server in junnu";
+comment = "SmartMet server in junnu";
 forwarding = "inverseload" #For frontend behaviour
 </code></pre>
 
@@ -212,7 +212,7 @@ httpAddress = "192.168.122.135";
 httpPort = 8090;
 udpListenerAddress = "192.168.122.255";
 udpListenerPort = 31337;
-comment = "Smartmet server in myhost";
+comment = "SmartMet server in myhost";
 </code></pre>
 
 
