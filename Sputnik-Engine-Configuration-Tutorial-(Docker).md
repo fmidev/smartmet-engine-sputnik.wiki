@@ -53,18 +53,11 @@ comment = "Brainstorm server in myhost";
 ```
 2. Use Nano or some other editor to modify **frontend** parameters with your own values:
 
-* backendUdpListeners
 ```
 backendUdpListeners = ["192.168.122.255:31337","192.168.122.135:31338","192.168.122.135:31339"];
 ```
 3. Use Nano or some other editor to modify **backend** parameters with your own values:
 
-* hostname 
-* httpAddress
-* httpPort
-* udpListenerAddress
-* udpListenerPort
-* comment
 ```
 hostname = "localhost";
 httpAddress = "192.168.122.135";
