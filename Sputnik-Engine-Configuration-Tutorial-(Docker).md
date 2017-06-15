@@ -4,7 +4,7 @@ This tutorial explains how to configure the sputnik engine of the SmartMet Serve
 
 ## Prereqs
 
-Docker software has been installed on some Linux server where you have access to already and the smartmerserver docker container is up and running.
+Docker software has been installed on some Linux server where you have access to already and the smartmetserver docker container is up and running.
 
 ### File sputnik.conf
 
